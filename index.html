@@ -1,0 +1,2142 @@
+<!--
+================================================================
+NOTE DI PROGETTO — NON VISIBILE NEL BROWSER
+================================================================
+
+NOME INVENTATO: "La Bottega del Mercato"
+MOTIVAZIONE: Il locale reale è dentro un mercato su Via Aurelia, Roma.
+  "Bottega" evoca il laboratorio artigianale, il banco dove si mangia
+  guardando chi cucina. Il nome suona autentico per un mercato rionale
+  romano senza rimandare al locale reale.
+
+LOCALE DI ISPIRAZIONE: Piccola cucina romana in un mercato coperto
+  su Via Aurelia. Cucina a vista, gestione marito/moglie, menù solo
+  in italiano, prezzi popolari (€10-20 a testa), specialità quinto quarto.
+
+TENSIONE DRAMMATICA: Il turista arriva per caso, trova un menù
+  interamente in italiano, non capisce cosa ordinare. Il proprietario
+  spiega tutto personalmente con carisma. Le recensioni dicono:
+  "confusing menu but the chef explained everything" — il sito
+  trasforma questa confusione in anticipazione consapevole.
+  "Hidden gem in a market" è il frame narrativo.
+
+STRUTTURA: Hero → Storia (il mercato come teatro) → Menù completo →
+  Sezione turisti (come vivere la cena) → Prenotazione → Contatti.
+  Il prodotto è la forza, ma il contesto (il mercato, la cucina aperta)
+  è ciò che rende tutto memorabile. Si apre col luogo, poi il cibo.
+
+FORMATO MENÙ: Accordion — categorie come header cliccabili.
+  Il menù ha 40+ voci, accordion è ideale per navigazione mobile.
+  Ogni piatto ha il suo placeholder foto. Look da menù cartaceo romano.
+
+FONT: Playfair Display (display, serif, lusso discreto) +
+  DM Sans (body, sans-serif, leggibilità moderna).
+  Playfair evoca la Roma classica senza essere vecchio.
+  DM Sans è pulito e neutro, lascia parlare il contenuto.
+
+PALETTE: Estratta dalla foto hero (mercato romano, luce calda).
+  - #1A1208 (nero caldo — sfondo scuro)
+  - #C8A96E (oro antico — accenti, titoli)
+  - #8B2E1B (rosso mattone romano — CTA, hover)
+  - #F5F0E8 (avorio — testo su scuro, sfondi chiari)
+  - #2C2318 (marrone profondo — sezioni alternate)
+
+FONTE FOTO HERO: Unsplash — mercato romano / trattoria italiana autentica
+  Luce calda, piatti in ceramica, cucina a vista.
+
+EFFETTI WOW:
+  - Hero: Ken Burns lento (scale 1→1.06, 20s, infinite)
+  - Title reveal: overflow:hidden + translateY stagger per riga
+  - Navbar: trasparente su hero, solida dopo 80px scroll
+  - Scroll: IntersectionObserver con stagger sulle card
+  - Parallax leggero su sezioni con sfondo
+  - Noise texture overlay su sfondi scuri (SVG feTurbulence 4%)
+  - CTA: fill animato ::before scaleX hover
+  - Clip-path wave tra hero e sezione successiva
+  - Cookie banner dopo 1.2s
+  - Sticky bottom bar mobile: Chiama + Prenota
+
+BACKEND FORM: Formspree (sostituire endpoint)
+
+PLACEHOLDER RIMASTI:
+  - Formspree endpoint
+  - GA_MEASUREMENT_ID
+  - Foto piatti (tutti con placeholder nel DOM)
+  - Canonical URL
+
+UPGRADE: Chatbot multilingue IT/EN/DE/FR/ES
+UPGRADE: QR recensioni differenziate (4-5 stelle Google / 1-3 stelle privato)
+================================================================
+-->
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La Bottega del Mercato — Cucina Romana Autentica | San Benedetto del Tronto</title>
+<meta name="description" content="Cucina romana autentica nel cuore del mercato. Carbonara, cacio e pepe, amatriciana, coda alla vaccinara. Cucina a vista, ingredienti freschi, prezzi onesti. Prenota il tuo tavolo.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://example.com/"><!-- CANONICAL: sostituire con URL reale -->
+
+<!-- Open Graph -->
+<meta property="og:type" content="restaurant">
+<meta property="og:title" content="La Bottega del Mercato — Cucina Romana Autentica">
+<meta property="og:description" content="Un tesoro nascosto nel mercato. Cucina a vista, ricette romane autentiche, prezzi onesti. Prenota ora.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200&q=80">
+<meta property="og:url" content="https://example.com/">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_GB">
+
+<!-- Schema.org Restaurant -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Restaurant",
+  "name":"La Bottega del Mercato",
+  "image":"https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200&q=80",
+  "address":{"@type":"PostalAddress","streetAddress":"Via Secondo Moretti","addressLocality":"San Benedetto del Tronto","addressCountry":"IT"},
+  "telephone":"+393209293085",
+  "email":"studio@robertogrilli.net",
+  "servesCuisine":"Cucina Romana",
+  "priceRange":"€€",
+  "openingHoursSpecification":[
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"12:00","closes":"15:00"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"19:00","closes":"22:30"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"12:00","closes":"15:00"}
+  ],
+  "hasMenu":{
+    "@type":"Menu",
+    "hasMenuSection":[
+      {"@type":"MenuSection","name":"Antipasti","hasMenuItem":[
+        {"@type":"MenuItem","name":"Supplì al Telefono","offers":{"@type":"Offer","price":"3.00","priceCurrency":"EUR"}},
+        {"@type":"MenuItem","name":"Bruschetta Romana","offers":{"@type":"Offer","price":"5.00","priceCurrency":"EUR"}},
+        {"@type":"MenuItem","name":"Carciofi alla Romana","offers":{"@type":"Offer","price":"7.00","priceCurrency":"EUR"}},
+        {"@type":"MenuItem","name":"Carciofi alla Giudia","offers":{"@type":"Offer","price":"8.00","priceCurrency":"EUR"}},
+        {"@type":"MenuItem","name":"Mozzarella di Bufala","offers":{"@type":"Offer","price":"8.00","priceCurrency":"EUR"}},
+        {"@type":"MenuItem","name":"Tagliere di Salumi Romani","offers":{"@type":"Offer","price":"12.00","priceCurrency":"EUR"}},
+        {"@type":"MenuItem","name":"Polpette al Sugo","offers":{"@type":"Offer","price":"7.00","priceCurrency":"EUR"}},
+        {"@type":"MenuItem","name":"Fiori di Zucca Fritti","offers":{"@type":"Offer","price":"6.00","priceCurrency":"EUR"}}
+      ]},
+      {"@type":"MenuSection","name":"Primi Piatti","hasMenuItem":[
+        {"@type":"MenuItem","name":"Tonnarelli Cacio e Pepe","offers":{"@type":"Offer","price":"10.00","priceCurrency":"EUR"}},
+        {"@type":"MenuItem","name":"Rigatoni alla Carbonara","offers":{"@type":"Offer","price":"10.00","priceCurrency":"EUR"}},
+        {"@type":"MenuItem","name":"Bucatini all'Amatriciana","offers":{"@type":"Offer","price":"10.00","priceCurrency":"EUR"}},
+        {"@type":"MenuItem","name":"Penne alla Gricia","offers":{"@type":"Offer","price":"10.00","priceCurrency":"EUR"}},
+        {"@type":"MenuItem","name":"Fettuccine ai Funghi Porcini","offers":{"@type":"Offer","price":"12.00","priceCurrency":"EUR"}},
+        {"@type":"MenuItem","name":"Gnocchi alla Sorrentina","offers":{"@type":"Offer","price":"10.00","priceCurrency":"EUR"}},
+        {"@type":"MenuItem","name":"Pasta e Ceci","offers":{"@type":"Offer","price":"8.00","priceCurrency":"EUR"}},
+        {"@type":"MenuItem","name":"Zuppa del Giorno","offers":{"@type":"Offer","price":"7.00","priceCurrency":"EUR"}}
+      ]},
+      {"@type":"MenuSection","name":"Secondi Piatti","hasMenuItem":[
+        {"@type":"MenuItem","name":"Coda alla Vaccinara","offers":{"@type":"Offer","price":"14.00","priceCurrency":"EUR"}},
+        {"@type":"MenuItem","name":"Trippa alla Romana","offers":{"@type":"Offer","price":"12.00","priceCurrency":"EUR"}},
+        {"@type":"MenuItem","name":"Saltimbocca alla Romana","offers":{"@type":"Offer","price":"14.00","priceCurrency":"EUR"}},
+        {"@type":"MenuItem","name":"Abbacchio a Scottadito","offers":{"@type":"Offer","price":"16.00","priceCurrency":"EUR"}},
+        {"@type":"MenuItem","name":"Pollo alla Cacciatora","offers":{"@type":"Offer","price":"12.00","priceCurrency":"EUR"}},
+        {"@type":"MenuItem","name":"Baccalà alla Romana","offers":{"@type":"Offer","price":"14.00","priceCurrency":"EUR"}}
+      ]}
+    ]
+  }
+}
+</script>
+
+<!-- GA4 Placeholder -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','GA_MEASUREMENT_ID');</script>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+/* ================================================================
+   RESET & BASE
+   ================================================================ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#C8A96E;
+  --gold-light:#D4B87E;
+  --rosso:#8B2E1B;
+  --rosso-light:#A83D28;
+  --nero:#1A1208;
+  --nero2:#2C2318;
+  --avorio:#F5F0E8;
+  --avorio-dim:#E8E0D3;
+  --ff-display:'Playfair Display',Georgia,serif;
+  --ff-body:'DM Sans',system-ui,sans-serif;
+  --ease-out-expo:cubic-bezier(0.16,1,0.3,1);
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--ff-body);color:var(--avorio);background:var(--nero);overflow-x:hidden;line-height:1.6}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+ul{list-style:none}
+
+/* Noise overlay */
+body::before{
+  content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
+  opacity:.04;
+  background:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Language toggle */
+[data-lang="en"]{display:none!important}
+body.lang-en [data-lang="en"]{display:inline!important}
+body.lang-en [data-lang="en"].block{display:block!important}
+body.lang-en [data-lang="en"].flex{display:flex!important}
+body.lang-en [data-lang="en"].grid{display:grid!important}
+body.lang-en [data-lang="it"]{display:none!important}
+/* Hero language: .line must stay block, eyebrow/subtitle spans inline-block */
+.hero-title .line[data-lang="it"]{display:block!important}
+.hero-title .line[data-lang="en"]{display:none!important}
+body.lang-en .hero-title .line[data-lang="en"]{display:block!important}
+body.lang-en .hero-title .line[data-lang="it"]{display:none!important}
+.hero-eyebrow [data-lang="it"]{display:inline-block!important}
+.hero-eyebrow [data-lang="en"]{display:none!important}
+body.lang-en .hero-eyebrow [data-lang="en"]{display:inline-block!important}
+body.lang-en .hero-eyebrow [data-lang="it"]{display:none!important}
+.hero-subtitle [data-lang="it"]{display:inline-block!important}
+.hero-subtitle [data-lang="en"]{display:none!important}
+body.lang-en .hero-subtitle [data-lang="en"]{display:inline-block!important}
+body.lang-en .hero-subtitle [data-lang="it"]{display:none!important}
+.hero-ctas [data-lang="it"]{display:inline-flex!important}
+.hero-ctas [data-lang="en"]{display:none!important}
+body.lang-en .hero-ctas [data-lang="en"]{display:inline-flex!important}
+body.lang-en .hero-ctas [data-lang="it"]{display:none!important}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--nero)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+
+/* ================================================================
+   NAVBAR
+   ================================================================ */
+.navbar{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:1.2rem 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:background .4s,padding .4s,backdrop-filter .4s;
+}
+.navbar.scrolled{
+  background:rgba(26,18,8,.92);backdrop-filter:blur(12px);
+  padding:.8rem 2rem;border-bottom:1px solid rgba(200,169,110,.12);
+}
+.nav-logo{
+  font-family:var(--ff-display);font-size:1.3rem;font-weight:700;
+  color:var(--gold);letter-spacing:.02em;
+}
+.nav-links{display:flex;align-items:center;gap:1.8rem}
+.nav-links a{
+  font-size:.82rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--avorio);opacity:.8;transition:opacity .3s,color .3s;
+}
+.nav-links a:hover{opacity:1;color:var(--gold)}
+.lang-toggle{
+  display:flex;gap:.3rem;padding:.25rem;
+  border:1px solid rgba(200,169,110,.3);border-radius:2rem;
+}
+.lang-toggle button{
+  font-size:.72rem;font-weight:600;letter-spacing:.1em;
+  padding:.25rem .6rem;border-radius:1.5rem;color:var(--avorio);
+  transition:background .3s,color .3s;
+}
+.lang-toggle button.active{background:var(--gold);color:var(--nero)}
+.nav-menu-btn{display:none;flex-direction:column;gap:5px;padding:4px}
+.nav-menu-btn span{display:block;width:24px;height:2px;background:var(--gold);transition:transform .3s,opacity .3s}
+.mobile-menu{
+  position:fixed;inset:0;z-index:999;
+  background:rgba(26,18,8,.97);backdrop-filter:blur(20px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;
+  opacity:0;pointer-events:none;transition:opacity .4s;
+}
+.mobile-menu.open{opacity:1;pointer-events:all}
+.mobile-menu a{
+  font-family:var(--ff-display);font-size:2rem;color:var(--avorio);
+  opacity:0;transform:translateY(20px);transition:opacity .4s,transform .4s;
+}
+.mobile-menu.open a{opacity:1;transform:translateY(0)}
+.mobile-menu.open a:nth-child(2){transition-delay:.06s}
+.mobile-menu.open a:nth-child(3){transition-delay:.12s}
+.mobile-menu.open a:nth-child(4){transition-delay:.18s}
+.mobile-menu.open a:nth-child(5){transition-delay:.24s}
+.mobile-menu.open a:nth-child(6){transition-delay:.30s}
+.mobile-menu-close{position:absolute;top:1.5rem;right:2rem;font-size:2rem;color:var(--gold)}
+
+/* ================================================================
+   HERO
+   ================================================================ */
+.hero{
+  position:relative;height:100vh;min-height:600px;overflow:hidden;
+  display:flex;align-items:flex-end;padding:0 2rem 6rem;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:url('img/hero.jpg') center/cover;
+  animation:kenBurns 20s ease-in-out infinite alternate;
+  will-change:transform;
+}
+@keyframes kenBurns{0%{transform:scale(1)}100%{transform:scale(1.06)}}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(to top,
+      rgba(26,18,8,.97) 0%,
+      rgba(26,18,8,.85) 25%,
+      rgba(26,18,8,.4) 55%,
+      rgba(26,18,8,.1) 75%,
+      rgba(26,18,8,.25) 100%
+    );
+}
+.hero-content{position:relative;z-index:2;max-width:900px;width:100%}
+.hero-eyebrow{
+  font-family:var(--ff-body);font-size:.72rem;font-weight:600;
+  letter-spacing:.3em;text-transform:uppercase;color:var(--gold);
+  margin-bottom:1.2rem;overflow:hidden;
+}
+.hero-eyebrow span{display:inline-block;transform:translateY(100%);animation:revealUp .8s var(--ease-out-expo) forwards}
+.hero-title{
+  font-family:var(--ff-display);font-weight:900;
+  font-size:clamp(3rem,8vw,5.5rem);line-height:.88;
+  margin-bottom:1.5rem;
+}
+.hero-title .line{overflow:hidden;display:block}
+.hero-title .line span{
+  display:inline-block;transform:translateY(100%);
+  animation:revealUp .9s var(--ease-out-expo) forwards;
+}
+.hero-title .line:nth-child(2) span{animation-delay:.12s}
+.hero-title .line:nth-child(3) span{animation-delay:.24s}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-subtitle{
+  font-size:1.1rem;line-height:1.7;opacity:.85;max-width:560px;
+  margin-bottom:2.2rem;overflow:hidden;
+}
+.hero-subtitle span{display:inline-block;transform:translateY(100%);animation:revealUp .9s var(--ease-out-expo) .36s forwards}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;overflow:hidden}
+.hero-ctas>*{transform:translateY(100%);animation:revealUp .9s var(--ease-out-expo) .48s forwards}
+@keyframes revealUp{to{transform:translateY(0)}}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.9rem 2rem;font-size:.85rem;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;
+  border-radius:0;position:relative;overflow:hidden;
+  transition:color .4s;z-index:1;
+}
+.btn-primary{background:var(--rosso);color:var(--avorio)}
+.btn-primary::before{
+  content:'';position:absolute;inset:0;
+  background:var(--gold);transform:scaleX(0);transform-origin:left;
+  transition:transform .5s var(--ease-out-expo);z-index:-1;
+}
+.btn-primary:hover::before{transform:scaleX(1)}
+.btn-primary:hover{color:var(--nero)}
+.btn-outline{
+  border:1px solid var(--gold);color:var(--gold);
+  transition:background .4s,color .4s;
+}
+.btn-outline:hover{background:var(--gold);color:var(--nero)}
+
+/* Hero wave divider */
+.hero-wave{
+  position:absolute;bottom:-2px;left:0;right:0;z-index:3;
+  line-height:0;
+}
+.hero-wave svg{width:100%;height:80px}
+
+/* ================================================================
+   SECTION BASE
+   ================================================================ */
+.section{padding:5rem 2rem}
+.section-dark{background:var(--nero2)}
+.section-light{background:var(--avorio);color:var(--nero)}
+.container{max-width:1100px;margin:0 auto}
+.section-eyebrow{
+  font-size:.72rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:.8rem;
+}
+.section-title{
+  font-family:var(--ff-display);font-size:clamp(2rem,5vw,3.2rem);
+  font-weight:700;line-height:1.05;margin-bottom:1.5rem;
+}
+.section-title em{font-style:italic;color:var(--gold)}
+
+/* Animate on scroll */
+.anim{opacity:0;transform:translateY(40px);transition:opacity .7s var(--ease-out-expo),transform .7s var(--ease-out-expo)}
+.anim.visible{opacity:1;transform:translateY(0)}
+.anim-stagger>*{opacity:0;transform:translateY(30px);transition:opacity .6s var(--ease-out-expo),transform .6s var(--ease-out-expo)}
+.anim-stagger.visible>*{opacity:1;transform:translateY(0)}
+.anim-stagger.visible>:nth-child(1){transition-delay:0s}
+.anim-stagger.visible>:nth-child(2){transition-delay:.06s}
+.anim-stagger.visible>:nth-child(3){transition-delay:.12s}
+.anim-stagger.visible>:nth-child(4){transition-delay:.18s}
+.anim-stagger.visible>:nth-child(5){transition-delay:.24s}
+.anim-stagger.visible>:nth-child(6){transition-delay:.30s}
+
+/* ================================================================
+   STORIA — IL MERCATO
+   ================================================================ */
+.storia{position:relative;overflow:hidden}
+.storia-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;
+}
+.storia-img{
+  position:relative;overflow:hidden;aspect-ratio:4/5;
+}
+.storia-img img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .8s var(--ease-out-expo);
+}
+.storia-img:hover img{transform:scale(1.04)}
+.storia-img::after{
+  content:'';position:absolute;inset:0;
+  border:1px solid var(--gold);opacity:.3;
+  margin:1rem;pointer-events:none;
+}
+.storia-text h2{margin-bottom:1.2rem}
+.storia-text p{
+  font-size:1.05rem;line-height:1.8;opacity:.85;margin-bottom:1.2rem;
+}
+.storia-text .highlight{
+  font-family:var(--ff-display);font-style:italic;font-size:1.4rem;
+  color:var(--gold);line-height:1.4;margin:1.5rem 0;
+}
+
+/* ================================================================
+   MENU — ACCORDION
+   ================================================================ */
+.menu-section{background:var(--nero)}
+.menu-intro{text-align:center;max-width:650px;margin:0 auto 3rem}
+.menu-intro p{opacity:.75;font-size:1rem;line-height:1.7}
+
+.menu-category{
+  border-bottom:1px solid rgba(200,169,110,.15);
+}
+.menu-category-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.5rem 0;cursor:pointer;
+  transition:color .3s;
+}
+.menu-category-header:hover{color:var(--gold)}
+.menu-category-header h3{
+  font-family:var(--ff-display);font-size:1.6rem;font-weight:700;
+}
+.menu-category-header .toggle-icon{
+  width:28px;height:28px;position:relative;flex-shrink:0;
+}
+.menu-category-header .toggle-icon::before,
+.menu-category-header .toggle-icon::after{
+  content:'';position:absolute;background:var(--gold);
+  transition:transform .4s var(--ease-out-expo);
+}
+.menu-category-header .toggle-icon::before{
+  width:100%;height:2px;top:50%;left:0;transform:translateY(-50%);
+}
+.menu-category-header .toggle-icon::after{
+  width:2px;height:100%;top:0;left:50%;transform:translateX(-50%);
+}
+.menu-category.open .toggle-icon::after{transform:translateX(-50%) rotate(90deg)}
+.menu-category-items{
+  max-height:0;overflow:hidden;transition:max-height .6s var(--ease-out-expo);
+}
+.menu-category.open .menu-category-items{max-height:3000px}
+
+.menu-item{
+  display:grid;grid-template-columns:100px 1fr auto;gap:1.2rem;
+  padding:1rem 0;border-bottom:1px solid rgba(200,169,110,.07);
+  align-items:center;
+}
+.menu-item:last-child{border-bottom:none;padding-bottom:1.5rem}
+
+/* Placeholder foto piatti */
+.menu-placeholder{
+  width:100px;height:75px;
+  background:rgba(200,169,110,.1);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;position:relative;cursor:pointer;
+  transition:transform .3s var(--ease-out-expo),box-shadow .3s;
+}
+.menu-placeholder:hover{transform:scale(1.06);box-shadow:0 4px 20px rgba(200,169,110,.15)}
+.menu-placeholder .placeholder-label{
+  font-size:.55rem;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--gold);opacity:.5;text-align:center;padding:.3rem;
+  line-height:1.2;
+}
+.menu-placeholder .zoom-hint{display:none}
+
+/* Lightbox */
+.lightbox{
+  position:fixed;inset:0;z-index:10002;
+  background:rgba(26,18,8,.95);backdrop-filter:blur(24px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .4s var(--ease-out-expo);
+  padding:2rem;
+}
+.lightbox.open{opacity:1;pointer-events:all}
+.lightbox-close{
+  position:absolute;top:1.2rem;right:1.5rem;font-size:2rem;
+  color:var(--gold);cursor:pointer;z-index:2;
+  transition:transform .3s;
+}
+.lightbox-close:hover{transform:rotate(90deg)}
+.lightbox-img{
+  max-width:90vw;max-height:65vh;
+  background:rgba(200,169,110,.08);
+  display:flex;align-items:center;justify-content:center;
+  min-width:280px;min-height:220px;
+  border:1px solid rgba(200,169,110,.12);
+  transform:scale(.9);transition:transform .5s var(--ease-out-expo);
+  overflow:hidden;
+}
+.lightbox.open .lightbox-img{transform:scale(1)}
+.lightbox-img .placeholder-label-big{
+  font-size:1rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--gold);opacity:.4;text-align:center;padding:2rem;
+}
+.lightbox-img img{width:100%;height:100%;object-fit:cover}
+.lightbox-info{
+  text-align:center;margin-top:1.5rem;max-width:500px;
+}
+.lightbox-info h3{
+  font-family:var(--ff-display);font-size:1.6rem;font-weight:700;
+  color:var(--avorio);margin-bottom:.5rem;
+}
+.lightbox-info p{font-size:.95rem;opacity:.65;line-height:1.6;font-style:italic}
+.lightbox-info .lightbox-price{
+  display:inline-block;margin-top:.8rem;
+  font-family:var(--ff-display);font-size:1.3rem;font-weight:700;
+  color:var(--gold);
+}
+.menu-item-info h4{
+  font-family:var(--ff-display);font-size:1.05rem;font-weight:600;
+  margin-bottom:.25rem;
+}
+.menu-item-info p{
+  font-size:.82rem;opacity:.55;line-height:1.5;
+  font-style:italic;
+}
+.menu-item-price{
+  font-family:var(--ff-display);font-size:1.2rem;font-weight:700;
+  color:var(--gold);white-space:nowrap;
+}
+
+/* ================================================================
+   PARALLAX IMAGE BREAK
+   ================================================================ */
+.parallax-break{
+  position:relative;height:50vh;min-height:350px;overflow:hidden;
+}
+.parallax-break-bg{
+  position:absolute;inset:-20%;
+  background-size:cover;background-position:center;background-attachment:fixed;
+}
+.parallax-break-overlay{
+  position:absolute;inset:0;
+  background:rgba(26,18,8,.6);
+}
+.parallax-break-content{
+  position:relative;z-index:2;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:2rem;
+}
+.parallax-break-content blockquote{
+  font-family:var(--ff-display);font-style:italic;
+  font-size:clamp(1.5rem,3.5vw,2.4rem);line-height:1.3;
+  max-width:700px;color:var(--avorio);
+}
+.parallax-break-content cite{
+  display:block;margin-top:1rem;font-family:var(--ff-body);
+  font-style:normal;font-size:.85rem;color:var(--gold);
+  letter-spacing:.1em;text-transform:uppercase;
+}
+
+/* ================================================================
+   TURISTI — COME VIVERE LA CENA
+   ================================================================ */
+.turisti{background:var(--nero2)}
+.turisti-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:3rem;
+  margin-top:2.5rem;
+}
+.turisti-card{
+  padding:2rem;border:1px solid rgba(200,169,110,.12);
+  position:relative;overflow:hidden;
+  transition:border-color .4s;
+}
+.turisti-card:hover{border-color:rgba(200,169,110,.35)}
+.turisti-card-num{
+  font-family:var(--ff-display);font-size:4rem;font-weight:900;
+  color:var(--gold);opacity:.12;position:absolute;top:-.5rem;right:1rem;
+  line-height:1;
+}
+.turisti-card h4{
+  font-family:var(--ff-display);font-size:1.15rem;font-weight:700;
+  margin-bottom:.8rem;color:var(--gold);
+}
+.turisti-card p{
+  font-size:.92rem;line-height:1.7;opacity:.8;
+}
+
+/* ================================================================
+   PRENOTAZIONE
+   ================================================================ */
+.prenota{
+  background:linear-gradient(160deg,var(--nero) 0%,var(--nero2) 100%);
+  position:relative;
+}
+.prenota-wrapper{
+  display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;
+}
+.prenota-text .phone-cta{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-size:1.3rem;font-weight:700;color:var(--gold);
+  margin:1.5rem 0;
+  transition:color .3s;
+}
+.prenota-text .phone-cta:hover{color:var(--gold-light)}
+.prenota-text .phone-cta svg{width:24px;height:24px;fill:currentColor}
+
+.form-group{margin-bottom:1.2rem}
+.form-group label{
+  display:block;font-size:.75rem;font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:.4rem;
+}
+.form-group input,.form-group select,.form-group textarea{
+  width:100%;padding:.8rem 1rem;
+  background:rgba(200,169,110,.06);border:1px solid rgba(200,169,110,.2);
+  color:var(--avorio);font-family:var(--ff-body);font-size:.95rem;
+  transition:border-color .3s;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{
+  outline:none;border-color:var(--gold);
+}
+.form-group input::placeholder,.form-group textarea::placeholder{color:rgba(245,240,232,.3)}
+.form-group select{appearance:none;cursor:pointer}
+.form-group select option{background:var(--nero);color:var(--avorio)}
+.form-group textarea{resize:vertical;min-height:80px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-error{
+  font-size:.72rem;color:#e74c3c;margin-top:.3rem;
+  display:none;
+}
+.form-group.error .form-error{display:block}
+.form-group.error input,.form-group.error select{border-color:#e74c3c}
+
+.form-submit{
+  width:100%;padding:1rem;margin-top:.5rem;
+  background:var(--rosso);color:var(--avorio);
+  font-size:.9rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  position:relative;overflow:hidden;transition:color .4s;
+}
+.form-submit::before{
+  content:'';position:absolute;inset:0;
+  background:var(--gold);transform:scaleX(0);transform-origin:left;
+  transition:transform .5s var(--ease-out-expo);z-index:0;
+}
+.form-submit:hover::before{transform:scaleX(1)}
+.form-submit:hover{color:var(--nero)}
+.form-submit span{position:relative;z-index:1}
+.form-submit.loading span{opacity:0}
+.form-submit .spinner{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  opacity:0;
+}
+.form-submit.loading .spinner{opacity:1}
+.form-submit .spinner::after{
+  content:'';width:20px;height:20px;border:2px solid var(--avorio);
+  border-top-color:transparent;border-radius:50%;
+  animation:spin .6s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.form-success{
+  display:none;text-align:center;padding:2rem;
+  border:1px solid rgba(200,169,110,.2);
+}
+.form-success.show{display:block}
+.form-success h4{
+  font-family:var(--ff-display);font-size:1.4rem;
+  color:var(--gold);margin-bottom:.8rem;
+}
+.form-success p{opacity:.8;line-height:1.6}
+
+/* ================================================================
+   ORARI & MAPPA
+   ================================================================ */
+.contatti{background:var(--nero2)}
+.contatti-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:3rem;
+  margin-top:2rem;
+}
+.orari-table{width:100%;border-collapse:collapse;margin-bottom:1.5rem}
+.orari-table td{
+  padding:.6rem 0;font-size:.95rem;
+  border-bottom:1px solid rgba(200,169,110,.08);
+}
+.orari-table td:first-child{font-weight:600;color:var(--gold);width:40%}
+.orari-table td:last-child{opacity:.8}
+.mappa-container{
+  aspect-ratio:16/10;background:rgba(200,169,110,.06);
+  border:1px solid rgba(200,169,110,.12);overflow:hidden;
+}
+.mappa-container iframe{width:100%;height:100%;border:0;filter:grayscale(.6) contrast(1.1)}
+
+/* ================================================================
+   FOOTER
+   ================================================================ */
+.footer{
+  background:var(--nero);padding:3rem 2rem 1.5rem;
+  border-top:1px solid rgba(200,169,110,.1);
+}
+.footer-top{
+  display:flex;justify-content:space-between;align-items:start;
+  flex-wrap:wrap;gap:2rem;margin-bottom:2rem;
+}
+.footer-brand{font-family:var(--ff-display);font-size:1.4rem;font-weight:700;color:var(--gold)}
+.footer-brand p{font-family:var(--ff-body);font-size:.82rem;opacity:.5;margin-top:.3rem;font-weight:400;color:var(--avorio)}
+.footer-links{display:flex;gap:2rem}
+.footer-links a{font-size:.8rem;opacity:.6;transition:opacity .3s}
+.footer-links a:hover{opacity:1;color:var(--gold)}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:1.5rem;border-top:1px solid rgba(200,169,110,.08);
+  font-size:.72rem;opacity:.4;
+}
+
+/* ================================================================
+   STICKY MOBILE BAR
+   ================================================================ */
+.sticky-bar{
+  position:fixed;bottom:0;left:0;right:0;z-index:998;
+  display:none;
+  background:rgba(26,18,8,.95);backdrop-filter:blur(12px);
+  border-top:1px solid rgba(200,169,110,.15);
+  padding:.6rem 1rem;
+}
+.sticky-bar-inner{
+  display:grid;grid-template-columns:1fr 1fr;gap:.6rem;
+}
+.sticky-btn{
+  display:flex;align-items:center;justify-content:center;gap:.5rem;
+  padding:.75rem;font-size:.8rem;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;
+}
+.sticky-btn-call{background:transparent;border:1px solid var(--gold);color:var(--gold)}
+.sticky-btn-book{background:var(--rosso);color:var(--avorio)}
+
+/* ================================================================
+   COOKIE BANNER
+   ================================================================ */
+.cookie-banner{
+  position:fixed;bottom:0;left:0;right:0;z-index:10000;
+  background:rgba(26,18,8,.97);backdrop-filter:blur(16px);
+  border-top:1px solid rgba(200,169,110,.15);
+  padding:1.5rem 2rem;
+  transform:translateY(100%);transition:transform .5s var(--ease-out-expo);
+}
+.cookie-banner.show{transform:translateY(0)}
+.cookie-inner{
+  max-width:1100px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;gap:1.5rem;
+  flex-wrap:wrap;
+}
+.cookie-text{flex:1;min-width:280px;font-size:.85rem;opacity:.8;line-height:1.5}
+.cookie-text a{color:var(--gold);text-decoration:underline}
+.cookie-btns{display:flex;gap:.8rem}
+.cookie-btn{
+  padding:.6rem 1.2rem;font-size:.78rem;font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;
+}
+.cookie-btn-reject{border:1px solid rgba(200,169,110,.3);color:var(--avorio)}
+.cookie-btn-accept{background:var(--gold);color:var(--nero)}
+
+/* Privacy modal */
+.privacy-modal{
+  position:fixed;inset:0;z-index:10001;
+  background:rgba(26,18,8,.9);backdrop-filter:blur(20px);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .4s;
+  padding:2rem;
+}
+.privacy-modal.open{opacity:1;pointer-events:all}
+.privacy-content{
+  background:var(--nero2);border:1px solid rgba(200,169,110,.15);
+  max-width:700px;width:100%;max-height:80vh;overflow-y:auto;
+  padding:2.5rem;
+}
+.privacy-content h2{
+  font-family:var(--ff-display);font-size:1.8rem;color:var(--gold);
+  margin-bottom:1.2rem;
+}
+.privacy-content h3{font-size:1rem;color:var(--gold);margin:1.2rem 0 .5rem}
+.privacy-content p{font-size:.88rem;opacity:.75;line-height:1.7;margin-bottom:.8rem}
+.privacy-close{
+  position:absolute;top:1rem;right:1.5rem;font-size:1.5rem;color:var(--gold);cursor:pointer;
+}
+
+/* ================================================================
+   RESPONSIVE
+   ================================================================ */
+@media(max-width:900px){
+  .nav-links{display:none}
+  .nav-menu-btn{display:flex}
+  .storia-grid,.turisti-grid,.prenota-wrapper,.contatti-grid{
+    grid-template-columns:1fr;
+  }
+  .storia-img{max-height:400px}
+  .menu-item{grid-template-columns:70px 1fr auto;gap:.8rem}
+  .menu-placeholder{width:70px;height:52px}
+  .sticky-bar{display:block}
+  .hero{padding-bottom:5rem}
+  .hero-title{font-size:clamp(2.4rem,7vw,4rem)}
+  .form-row{grid-template-columns:1fr}
+  .parallax-break-bg{background-attachment:scroll}
+  .footer-top{flex-direction:column}
+}
+@media(max-width:480px){
+  .section{padding:3.5rem 1.2rem}
+  .hero{padding:0 1.2rem 4.5rem}
+  .cookie-inner{flex-direction:column;text-align:center}
+  .cookie-btns{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<!-- ================================================================
+     NAVBAR
+     ================================================================ -->
+<nav class="navbar" id="navbar">
+  <a href="#" class="nav-logo">La Bottega del Mercato</a>
+  <div class="nav-links">
+    <a href="#storia" data-lang="it">La Storia</a>
+    <a href="#storia" data-lang="en">Our Story</a>
+    <a href="#menu" data-lang="it">Menù</a>
+    <a href="#menu" data-lang="en">Menu</a>
+    <a href="#turisti" data-lang="it">Per Te</a>
+    <a href="#turisti" data-lang="en">For You</a>
+    <a href="#prenota" data-lang="it">Prenota</a>
+    <a href="#prenota" data-lang="en">Book</a>
+    <a href="#contatti" data-lang="it">Contatti</a>
+    <a href="#contatti" data-lang="en">Contact</a>
+    <div class="lang-toggle">
+      <button class="active" data-set-lang="it">IT</button>
+      <button data-set-lang="en">EN</button>
+    </div>
+  </div>
+  <button class="nav-menu-btn" id="menuBtn" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" id="menuClose">&times;</button>
+  <a href="#storia" data-lang="it">La Storia</a>
+  <a href="#storia" data-lang="en">Our Story</a>
+  <a href="#menu" data-lang="it">Menù</a>
+  <a href="#menu" data-lang="en">Menu</a>
+  <a href="#turisti" data-lang="it">Per Te</a>
+  <a href="#turisti" data-lang="en">For You</a>
+  <a href="#prenota" data-lang="it">Prenota</a>
+  <a href="#prenota" data-lang="en">Book</a>
+  <a href="#contatti" data-lang="it">Contatti</a>
+  <a href="#contatti" data-lang="en">Contact</a>
+  <div class="lang-toggle" style="margin-top:1rem">
+    <button class="active" data-set-lang="it">IT</button>
+    <button data-set-lang="en">EN</button>
+  </div>
+</div>
+
+<!-- ================================================================
+     HERO
+     ================================================================ -->
+<section class="hero" id="hero">
+  <div class="hero-bg" role="img" aria-label="Cucina romana autentica nel mercato"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span data-lang="it">Cucina Romana &middot; Dal Mercato alla Tavola</span>
+      <span data-lang="en">Roman Cuisine &middot; From the Market to Your Table</span>
+    </div>
+    <h1 class="hero-title">
+      <span class="line" data-lang="it"><span>Dove Roma</span></span>
+      <span class="line" data-lang="it"><span>cucina <em>ancora</em></span></span>
+      <span class="line" data-lang="it"><span>come una volta.</span></span>
+      <span class="line" data-lang="en"><span>Where Rome</span></span>
+      <span class="line" data-lang="en"><span>still cooks <em>the way</em></span></span>
+      <span class="line" data-lang="en"><span>it always did.</span></span>
+    </h1>
+    <div class="hero-subtitle">
+      <span data-lang="it">Cucina a vista nel cuore del mercato. Ricette romane autentiche, ingredienti freschi ogni mattina, prezzi onesti. Nessun compromesso.</span>
+      <span data-lang="en">Open kitchen in the heart of the market. Authentic Roman recipes, fresh ingredients every morning, honest prices. No compromise.</span>
+    </div>
+    <div class="hero-ctas">
+      <a href="#prenota" class="btn btn-primary" data-lang="it">Prenota il Tuo Tavolo</a>
+      <a href="#prenota" class="btn btn-primary" data-lang="en">Book Your Table</a>
+      <a href="tel:+393209293085" class="btn btn-outline" data-lang="it">Chiama Ora</a>
+      <a href="tel:+393209293085" class="btn btn-outline" data-lang="en">Call Now</a>
+    </div>
+  </div>
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path d="M0,40 C360,80 720,0 1080,40 C1260,60 1380,50 1440,45 L1440,80 L0,80 Z" fill="var(--nero2)"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ================================================================
+     STORIA — IL MERCATO
+     ================================================================ -->
+<section class="section section-dark storia" id="storia">
+  <div class="container">
+    <div class="storia-grid">
+      <div class="storia-img anim">
+        <img src="https://images.unsplash.com/photo-1600803907087-f56d462fd26b?w=800&q=80" alt="Cucina a vista — il cuoco prepara pasta fresca" loading="lazy">
+      </div>
+      <div class="storia-text anim">
+        <div class="section-eyebrow">
+          <span data-lang="it">La Nostra Storia</span>
+          <span data-lang="en">Our Story</span>
+        </div>
+        <h2 class="section-title">
+          <span data-lang="it">Un banco, <em>due mani,</em><br>tutta Roma in un piatto.</span>
+          <span data-lang="en">One counter, <em>two hands,</em><br>all of Rome on a plate.</span>
+        </h2>
+        <p data-lang="it">La Bottega del Mercato non è nata da un business plan. È nata da una passione ostinata: portare la vera cucina romana — quella del quinto quarto, delle ricette tramandate a voce, dei pranzi che durano tutto il pomeriggio — dentro un mercato vivo, tra i banchi della frutta e il profumo del pane appena sfornato.</p>
+        <p data-lang="en">La Bottega del Mercato wasn't born from a business plan. It was born from a stubborn passion: bringing true Roman cooking — the offal traditions, recipes passed down by word of mouth, lunches that last all afternoon — into a living market, between the fruit stalls and the scent of freshly baked bread.</p>
+
+        <div class="highlight">
+          <span data-lang="it">"La cucina è aperta. Non abbiamo nulla da nascondere — solo qualcosa da farti assaggiare."</span>
+          <span data-lang="en">"The kitchen is open. We have nothing to hide — only something for you to taste."</span>
+        </div>
+
+        <p data-lang="it">Qui il menù è scritto a mano, cambia con le stagioni, e ogni piatto ti viene spiegato con la stessa cura con cui viene cucinato. Non è un ristorante. È una bottega dove si mangia — e dove ogni sera, qualcuno scopre per caso il miglior pasto della sua vacanza a Roma.</p>
+        <p data-lang="en">Here the menu is handwritten, changes with the seasons, and every dish is explained to you with the same care it was cooked with. It's not a restaurant. It's a bottega where you eat — and where every evening, someone stumbles upon the best meal of their Roman holiday.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     MENÙ — ACCORDION
+     ================================================================ -->
+<section class="section menu-section" id="menu">
+  <div class="container">
+    <div class="menu-intro anim">
+      <div class="section-eyebrow">
+        <span data-lang="it">Il Menù</span>
+        <span data-lang="en">The Menu</span>
+      </div>
+      <h2 class="section-title">
+        <span data-lang="it">Ogni piatto ha una <em>storia.</em><br>Chiedici di raccontartela.</span>
+        <span data-lang="en">Every dish has a <em>story.</em><br>Ask us to tell it.</span>
+      </h2>
+      <p data-lang="it">I prezzi sono quelli di sempre — onesti, come il cibo che serviamo. Pasta fatta a mano, ingredienti del mercato, ricette di famiglia.</p>
+      <p data-lang="en">Our prices are what they've always been — honest, like the food we serve. Handmade pasta, market ingredients, family recipes.</p>
+    </div>
+
+    <!-- ANTIPASTI -->
+    <div class="menu-category anim" data-category>
+      <div class="menu-category-header" role="button" tabindex="0">
+        <h3>
+          <span data-lang="it">Antipasti</span>
+          <span data-lang="en">Starters</span>
+        </h3>
+        <div class="toggle-icon"></div>
+      </div>
+      <div class="menu-category-items">
+
+        <div class="menu-item">
+          <!-- IMG: Supplì al Telefono — sostituire con foto reale -->
+          <div class="menu-placeholder" role="img" aria-label="Supplì al Telefono">
+            <img src="img/suppli.jpg?v=2" alt="Supplì al Telefono" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="menu-item-info">
+            <h4>Supplì al Telefono</h4>
+            <p data-lang="it">Crocchetta di riso con cuore di mozzarella filante — il classico street food romano</p>
+            <p data-lang="en">Crispy rice croquette with a melting mozzarella heart — the classic Roman street food</p>
+          </div>
+          <div class="menu-item-price">€3</div>
+        </div>
+
+        <div class="menu-item">
+          <!-- IMG: Bruschetta Romana — sostituire con foto reale -->
+          <div class="menu-placeholder" role="img" aria-label="Bruschetta Romana">
+            <img src="img/bruschetta.jpg?v=2" alt="Bruschetta Romana" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="menu-item-info">
+            <h4>Bruschetta Romana</h4>
+            <p data-lang="it">Pane casereccio, pomodori maturi, aglio, olio extravergine, basilico fresco</p>
+            <p data-lang="en">Rustic bread, ripe tomatoes, garlic, extra virgin olive oil, fresh basil</p>
+          </div>
+          <div class="menu-item-price">€5</div>
+        </div>
+
+        <div class="menu-item">
+          <!-- IMG: Carciofi alla Romana — sostituire con foto reale -->
+          <div class="menu-placeholder" role="img" aria-label="Carciofi alla Romana">
+            <img src="img/carciofi-romana.jpg?v=2" alt="Carciofi alla Romana" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="menu-item-info">
+            <h4>Carciofi alla Romana</h4>
+            <p data-lang="it">Carciofi stufati con mentuccia, aglio e prezzemolo — teneri, profumati</p>
+            <p data-lang="en">Artichokes braised with wild mint, garlic and parsley — tender, fragrant</p>
+          </div>
+          <div class="menu-item-price">€7</div>
+        </div>
+
+        <div class="menu-item">
+          <!-- IMG: Carciofi alla Giudia — sostituire con foto reale -->
+          <div class="menu-placeholder" role="img" aria-label="Carciofi alla Giudia">
+            <img src="img/carciofi-giudia.jpg?v=2" alt="Carciofi alla Giudia" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="menu-item-info">
+            <h4>Carciofi alla Giudia</h4>
+            <p data-lang="it">Fritti due volte fino a diventare croccanti come un fiore dorato — ricetta del ghetto romano</p>
+            <p data-lang="en">Twice-fried until golden and crispy like a flower — recipe from Rome's Jewish Quarter</p>
+          </div>
+          <div class="menu-item-price">€8</div>
+        </div>
+
+        <div class="menu-item">
+          <!-- IMG: Mozzarella di Bufala — sostituire con foto reale -->
+          <div class="menu-placeholder" role="img" aria-label="Mozzarella di Bufala">
+            <img src="img/mozzarella-bufala.jpg?v=2" alt="Mozzarella di Bufala" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="menu-item-info">
+            <h4>Mozzarella di Bufala</h4>
+            <p data-lang="it">Freschissima, servita con pomodorini e olio — dalla Campania ogni mattina</p>
+            <p data-lang="en">Ultra-fresh, served with cherry tomatoes and olive oil — from Campania every morning</p>
+          </div>
+          <div class="menu-item-price">€8</div>
+        </div>
+
+        <div class="menu-item">
+          <!-- IMG: Tagliere di Salumi Romani — sostituire con foto reale -->
+          <div class="menu-placeholder" role="img" aria-label="Tagliere di Salumi Romani">
+            <img src="img/tagliere-salumi.jpg?v=2" alt="Tagliere di Salumi Romani" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="menu-item-info">
+            <h4>Tagliere di Salumi Romani</h4>
+            <p data-lang="it">Guanciale, coppa, lonza, pecorino stagionato — il meglio del Lazio</p>
+            <p data-lang="en">Guanciale, coppa, lonza, aged pecorino — the best of Lazio</p>
+          </div>
+          <div class="menu-item-price">€12</div>
+        </div>
+
+        <div class="menu-item">
+          <!-- IMG: Polpette al Sugo — sostituire con foto reale -->
+          <div class="menu-placeholder" role="img" aria-label="Polpette al Sugo">
+            <img src="img/polpette.jpg?v=2" alt="Polpette al Sugo" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="menu-item-info">
+            <h4>Polpette al Sugo</h4>
+            <p data-lang="it">Polpette di manzo fatte a mano, cotte lente nel sugo di pomodoro della nonna</p>
+            <p data-lang="en">Handmade beef meatballs, slow-cooked in grandma's tomato sauce</p>
+          </div>
+          <div class="menu-item-price">€7</div>
+        </div>
+
+        <div class="menu-item">
+          <!-- IMG: Fiori di Zucca Fritti — sostituire con foto reale -->
+          <div class="menu-placeholder" role="img" aria-label="Fiori di Zucca Fritti">
+            <img src="img/fiori-zucca.jpg?v=2" alt="Fiori di Zucca Fritti" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="menu-item-info">
+            <h4>Fiori di Zucca Fritti</h4>
+            <p data-lang="it">Ripieni di mozzarella e acciuga, fritti in pastella leggera — croccanti e filanti</p>
+            <p data-lang="en">Stuffed with mozzarella and anchovy, fried in light batter — crispy and melting</p>
+          </div>
+          <div class="menu-item-price">€6</div>
+        </div>
+
+        <div class="menu-item">
+          <!-- IMG: Parmigiana di Melanzane — sostituire con foto reale -->
+          <div class="menu-placeholder" role="img" aria-label="Parmigiana di Melanzane">
+            <img src="img/parmigiana-melanzane.jpg" alt="Parmigiana di Melanzane" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="menu-item-info">
+            <h4>Parmigiana di Melanzane</h4>
+            <p data-lang="it">Strati di melanzane fritte, sugo, mozzarella e parmigiano — fatta come si deve</p>
+            <p data-lang="en">Layers of fried aubergine, tomato sauce, mozzarella and parmesan — made properly</p>
+          </div>
+          <div class="menu-item-price">€8</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRIMI PIATTI -->
+    <div class="menu-category anim" data-category>
+      <div class="menu-category-header" role="button" tabindex="0">
+        <h3>
+          <span data-lang="it">Primi Piatti</span>
+          <span data-lang="en">Pasta Courses</span>
+        </h3>
+        <div class="toggle-icon"></div>
+      </div>
+      <div class="menu-category-items">
+
+        <div class="menu-item">
+          <!-- IMG: Tonnarelli Cacio e Pepe — sostituire con foto reale -->
+          <div class="menu-placeholder" role="img" aria-label="Tonnarelli Cacio e Pepe">
+            <img src="img/cacio-e-pepe.jpg?v=2" alt="Tonnarelli Cacio e Pepe" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="menu-item-info">
+            <h4>Tonnarelli Cacio e Pepe</h4>
+            <p data-lang="it">Pecorino romano, pepe nero, acqua di cottura — tre ingredienti, un capolavoro</p>
+            <p data-lang="en">Pecorino romano, black pepper, pasta water — three ingredients, a masterpiece</p>
+          </div>
+          <div class="menu-item-price">€10</div>
+        </div>
+
+        <div class="menu-item">
+          <!-- IMG: Rigatoni alla Carbonara — sostituire con foto reale -->
+          <div class="menu-placeholder" role="img" aria-label="Rigatoni alla Carbonara">
+            <img src="img/carbonara.jpg?v=2" alt="Rigatoni alla Carbonara" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="menu-item-info">
+            <h4>Rigatoni alla Carbonara</h4>
+            <p data-lang="it">Guanciale croccante, tuorlo d'uovo, pecorino — la carbonara vera, senza panna</p>
+            <p data-lang="en">Crispy guanciale, egg yolk, pecorino — the real carbonara, no cream ever</p>
+          </div>
+          <div class="menu-item-price">€10</div>
+        </div>
+
+        <div class="menu-item">
+          <!-- IMG: Bucatini all'Amatriciana — sostituire con foto reale -->
+          <div class="menu-placeholder" role="img" aria-label="Bucatini all'Amatriciana">
+            <img src="img/amatriciana.jpg?v=2" alt="Bucatini all'Amatriciana" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="menu-item-info">
+            <h4>Bucatini all'Amatriciana</h4>
+            <p data-lang="it">Guanciale, pomodoro San Marzano, pecorino, un tocco di peperoncino</p>
+            <p data-lang="en">Guanciale, San Marzano tomato, pecorino, a touch of chili</p>
+          </div>
+          <div class="menu-item-price">€10</div>
+        </div>
+
+        <div class="menu-item">
+          <!-- IMG: Penne alla Gricia — sostituire con foto reale -->
+          <div class="menu-placeholder" role="img" aria-label="Penne alla Gricia">
+            <img src="img/gricia.jpg?v=2" alt="Penne alla Gricia" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="menu-item-info">
+            <h4>Penne alla Gricia</h4>
+            <p data-lang="it">La madre della carbonara e dell'amatriciana — guanciale e pecorino, punto</p>
+            <p data-lang="en">The mother of carbonara and amatriciana — guanciale and pecorino, full stop</p>
+          </div>
+          <div class="menu-item-price">€10</div>
+        </div>
+
+        <div class="menu-item">
+          <!-- IMG: Fettuccine ai Funghi Porcini — sostituire con foto reale -->
+          <div class="menu-placeholder" role="img" aria-label="Fettuccine ai Funghi Porcini">
+            <img src="img/funghi-porcini.jpg?v=2" alt="Fettuccine ai Funghi Porcini" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="menu-item-info">
+            <h4>Fettuccine ai Funghi Porcini</h4>
+            <p data-lang="it">Pasta all'uovo fatta a mano con porcini freschi, aglio e prezzemolo</p>
+            <p data-lang="en">Handmade egg pasta with fresh porcini mushrooms, garlic and parsley</p>
+          </div>
+          <div class="menu-item-price">€12</div>
+        </div>
+
+        <div class="menu-item">
+          <!-- IMG: Gnocchi alla Sorrentina — sostituire con foto reale -->
+          <div class="menu-placeholder" role="img" aria-label="Gnocchi alla Sorrentina">
+            <img src="img/gnocchi-sorrentina.jpg?v=2" alt="Gnocchi alla Sorrentina" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="menu-item-info">
+            <h4>Gnocchi alla Sorrentina</h4>
+            <p data-lang="it">Gnocchi di patate, sugo di pomodoro, mozzarella filante, basilico — giovedì è il loro giorno</p>
+            <p data-lang="en">Potato gnocchi, tomato sauce, melting mozzarella, basil — Thursday is gnocchi day in Rome</p>
+          </div>
+          <div class="menu-item-price">€10</div>
+        </div>
+
+        <div class="menu-item">
+          <!-- IMG: Pasta e Ceci — sostituire con foto reale -->
+          <div class="menu-placeholder" role="img" aria-label="Pasta e Ceci">
+            <img src="img/pasta-ceci.jpg?v=2" alt="Pasta e Ceci" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="menu-item-info">
+            <h4>Pasta e Ceci</h4>
+            <p data-lang="it">Pasta mista con ceci, rosmarino e un filo d'olio — la zuppa che scalda l'anima</p>
+            <p data-lang="en">Mixed pasta with chickpeas, rosemary and a drizzle of oil — the soup that warms the soul</p>
+          </div>
+          <div class="menu-item-price">€8</div>
+        </div>
+
+        <div class="menu-item">
+          <!-- IMG: Zuppa del Giorno — sostituire con foto reale -->
+          <div class="menu-placeholder" role="img" aria-label="Zuppa del Giorno">
+            <img src="img/zuppa-giorno.jpg?v=2" alt="Zuppa del Giorno" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="menu-item-info">
+            <h4>
+              <span data-lang="it">Zuppa del Giorno</span>
+              <span data-lang="en">Soup of the Day</span>
+            </h4>
+            <p data-lang="it">Cambia ogni giorno — chiedici cosa c'è oggi</p>
+            <p data-lang="en">Changes daily — ask us what's on today</p>
+          </div>
+          <div class="menu-item-price">€7</div>
+        </div>
+
+      </div>
+      <p style="font-size:.78rem;opacity:.5;padding:.8rem 0 1.2rem;font-style:italic;letter-spacing:.04em">
+        <span data-lang="it">&#10003; Pasta senza glutine disponibile su richiesta (+€2)</span>
+        <span data-lang="en">&#10003; Gluten-free pasta available on request (+€2)</span>
+      </p>
+    </div>
+
+    <!-- SECONDI PIATTI -->
+    <div class="menu-category anim" data-category>
+      <div class="menu-category-header" role="button" tabindex="0">
+        <h3>
+          <span data-lang="it">Secondi Piatti</span>
+          <span data-lang="en">Main Courses</span>
+        </h3>
+        <div class="toggle-icon"></div>
+      </div>
+      <div class="menu-category-items">
+
+        <div class="menu-item">
+          <!-- IMG: Coda alla Vaccinara — sostituire con foto reale -->
+          <div class="menu-placeholder" role="img" aria-label="Coda alla Vaccinara">
+            <img src="img/coda-vaccinara.jpg?v=2" alt="Coda alla Vaccinara" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="menu-item-info">
+            <h4>Coda alla Vaccinara</h4>
+            <p data-lang="it">Coda di bue brasata per ore con sedano, pomodoro e cacao — il re del quinto quarto romano</p>
+            <p data-lang="en">Oxtail braised for hours with celery, tomato and cocoa — the king of Roman offal cuisine</p>
+          </div>
+          <div class="menu-item-price">€14</div>
+        </div>
+
+        <div class="menu-item">
+          <!-- IMG: Trippa alla Romana — sostituire con foto reale -->
+          <div class="menu-placeholder" role="img" aria-label="Trippa alla Romana">
+            <img src="img/trippa.jpg?v=2" alt="Trippa alla Romana" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="menu-item-info">
+            <h4>Trippa alla Romana</h4>
+            <p data-lang="it">Trippa in sugo di pomodoro, mentuccia e pecorino — il sabato romano è questo</p>
+            <p data-lang="en">Tripe in tomato sauce, wild mint and pecorino — this is what Roman Saturdays taste like</p>
+          </div>
+          <div class="menu-item-price">€12</div>
+        </div>
+
+        <div class="menu-item">
+          <!-- IMG: Saltimbocca alla Romana — sostituire con foto reale -->
+          <div class="menu-placeholder" role="img" aria-label="Saltimbocca alla Romana">
+            <img src="img/saltimbocca.jpg?v=2" alt="Saltimbocca alla Romana" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="menu-item-info">
+            <h4>Saltimbocca alla Romana</h4>
+            <p data-lang="it">Fettine di vitello, prosciutto crudo, salvia, burro e vino bianco — "saltano in bocca"</p>
+            <p data-lang="en">Veal escalopes, prosciutto, sage, butter and white wine — they "jump in your mouth"</p>
+          </div>
+          <div class="menu-item-price">€14</div>
+        </div>
+
+        <div class="menu-item">
+          <!-- IMG: Abbacchio a Scottadito — sostituire con foto reale -->
+          <div class="menu-placeholder" role="img" aria-label="Abbacchio a Scottadito">
+            <img src="img/abbacchio.jpg?v=2" alt="Abbacchio a Scottadito" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="menu-item-info">
+            <h4>Abbacchio a Scottadito</h4>
+            <p data-lang="it">Costolette d'agnello alla griglia — così buone che ti scotti le dita per mangiarle subito</p>
+            <p data-lang="en">Grilled lamb chops — so good you'll burn your fingers eating them straight away</p>
+          </div>
+          <div class="menu-item-price">€16</div>
+        </div>
+
+        <div class="menu-item">
+          <!-- IMG: Pollo alla Cacciatora — sostituire con foto reale -->
+          <div class="menu-placeholder" role="img" aria-label="Pollo alla Cacciatora">
+            <img src="img/pollo-cacciatora.jpg?v=2" alt="Pollo alla Cacciatora" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="menu-item-info">
+            <h4>Pollo alla Cacciatora</h4>
+            <p data-lang="it">Pollo ruspante con peperoni, olive, rosmarino — la cacciagione del contadino</p>
+            <p data-lang="en">Free-range chicken with peppers, olives, rosemary — the farmer's hunter stew</p>
+          </div>
+          <div class="menu-item-price">€12</div>
+        </div>
+
+        <div class="menu-item">
+          <!-- IMG: Baccalà alla Romana — sostituire con foto reale -->
+          <div class="menu-placeholder" role="img" aria-label="Baccalà alla Romana">
+            <img src="img/baccala.jpg?v=2" alt="Baccalà alla Romana" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="menu-item-info">
+            <h4>Baccalà alla Romana</h4>
+            <p data-lang="it">Filetti di baccalà in pastella dorata e croccante — tradizione del venerdì romano</p>
+            <p data-lang="en">Salt cod fillets in golden crispy batter — a Roman Friday tradition</p>
+          </div>
+          <div class="menu-item-price">€14</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTORNI -->
+    <div class="menu-category anim" data-category>
+      <div class="menu-category-header" role="button" tabindex="0">
+        <h3>
+          <span data-lang="it">Contorni</span>
+          <span data-lang="en">Side Dishes</span>
+        </h3>
+        <div class="toggle-icon"></div>
+      </div>
+      <div class="menu-category-items">
+
+        <div class="menu-item">
+          <!-- IMG: Cicoria Ripassata — sostituire con foto reale -->
+          <div class="menu-placeholder" role="img" aria-label="Cicoria Ripassata">
+            <img src="img/cicoria.jpg?v=2" alt="Cicoria Ripassata" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="menu-item-info">
+            <h4>Cicoria Ripassata</h4>
+            <p data-lang="it">Cicoria selvatica saltata con aglio e peperoncino — amara, saporita, romana</p>
+            <p data-lang="en">Wild chicory sautéed with garlic and chili — bitter, savory, Roman</p>
+          </div>
+          <div class="menu-item-price">€5</div>
+        </div>
+
+        <div class="menu-item">
+          <!-- IMG: Patate al Forno — sostituire con foto reale -->
+          <div class="menu-placeholder" role="img" aria-label="Patate al Forno">
+            <img src="img/patate-forno.jpg?v=2" alt="Patate al Forno" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="menu-item-info">
+            <h4>Patate al Forno</h4>
+            <p data-lang="it">Con rosmarino e aglio — croccanti fuori, morbide dentro</p>
+            <p data-lang="en">With rosemary and garlic — crispy outside, soft inside</p>
+          </div>
+          <div class="menu-item-price">€5</div>
+        </div>
+
+        <div class="menu-item">
+          <!-- IMG: Insalata Mista — sostituire con foto reale -->
+          <div class="menu-placeholder" role="img" aria-label="Insalata Mista">
+            <img src="img/insalata-mista.jpg?v=2" alt="Insalata Mista" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="menu-item-info">
+            <h4>Insalata Mista</h4>
+            <p data-lang="it">Insalata fresca di stagione</p>
+            <p data-lang="en">Fresh seasonal salad</p>
+          </div>
+          <div class="menu-item-price">€5</div>
+        </div>
+
+        <div class="menu-item">
+          <!-- IMG: Verdure Grigliate — sostituire con foto reale -->
+          <div class="menu-placeholder" role="img" aria-label="Verdure Grigliate">
+            <img src="img/verdure-grigliate.jpg?v=2" alt="Verdure Grigliate" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="menu-item-info">
+            <h4>Verdure Grigliate</h4>
+            <p data-lang="it">Zucchine, melanzane, peperoni — grigliate e condite con olio extravergine</p>
+            <p data-lang="en">Courgettes, aubergines, peppers — grilled and dressed with extra virgin olive oil</p>
+          </div>
+          <div class="menu-item-price">€6</div>
+        </div>
+
+        <div class="menu-item">
+          <!-- IMG: Puntarelle alla Romana — sostituire con foto reale -->
+          <div class="menu-placeholder" role="img" aria-label="Puntarelle alla Romana">
+            <img src="img/puntarelle.jpg?v=2" alt="Puntarelle alla Romana" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="menu-item-info">
+            <h4>Puntarelle alla Romana</h4>
+            <p data-lang="it">Puntarelle croccanti con acciughe, aglio, olio e aceto — solo d'inverno</p>
+            <p data-lang="en">Crispy puntarelle with anchovies, garlic, oil and vinegar — winter only</p>
+          </div>
+          <div class="menu-item-price">€6</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DOLCI -->
+    <div class="menu-category anim" data-category>
+      <div class="menu-category-header" role="button" tabindex="0">
+        <h3>
+          <span data-lang="it">Dolci</span>
+          <span data-lang="en">Desserts</span>
+        </h3>
+        <div class="toggle-icon"></div>
+      </div>
+      <div class="menu-category-items">
+
+        <div class="menu-item">
+          <!-- IMG: Tiramisù della Casa — sostituire con foto reale -->
+          <div class="menu-placeholder" role="img" aria-label="Tiramisù della Casa">
+            <img src="img/tiramisu.jpg?v=2" alt="Tiramisù della Casa" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="menu-item-info">
+            <h4>Tiramisù della Casa</h4>
+            <p data-lang="it">Fatto ogni mattina — mascarpone, savoiardi, caffè espresso, cacao</p>
+            <p data-lang="en">Made fresh every morning — mascarpone, ladyfingers, espresso, cocoa</p>
+          </div>
+          <div class="menu-item-price">€6</div>
+        </div>
+
+        <div class="menu-item">
+          <!-- IMG: Panna Cotta — sostituire con foto reale -->
+          <div class="menu-placeholder" role="img" aria-label="Panna Cotta">
+            <img src="img/panna-cotta.jpg?v=2" alt="Panna Cotta" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="menu-item-info">
+            <h4>Panna Cotta</h4>
+            <p data-lang="it">Con coulis di frutti di bosco o caramello salato</p>
+            <p data-lang="en">With forest berry coulis or salted caramel</p>
+          </div>
+          <div class="menu-item-price">€5</div>
+        </div>
+
+        <div class="menu-item">
+          <!-- IMG: Crostata di Ricotta e Visciole — sostituire con foto reale -->
+          <div class="menu-placeholder" role="img" aria-label="Crostata di Ricotta e Visciole">
+            <img src="img/crostata-ricotta.jpg?v=2" alt="Crostata di Ricotta e Visciole" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="menu-item-info">
+            <h4>Crostata di Ricotta e Visciole</h4>
+            <p data-lang="it">Crostata romana con ricotta e marmellata di visciole — dolce del ghetto</p>
+            <p data-lang="en">Roman tart with ricotta and sour cherry jam — a Jewish Quarter classic</p>
+          </div>
+          <div class="menu-item-price">€6</div>
+        </div>
+
+        <div class="menu-item">
+          <!-- IMG: Maritozzo con la Panna — sostituire con foto reale -->
+          <div class="menu-placeholder" role="img" aria-label="Maritozzo con la Panna">
+            <img src="img/maritozzo.jpg?v=2" alt="Maritozzo con la Panna" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="menu-item-info">
+            <h4>Maritozzo con la Panna</h4>
+            <p data-lang="it">Il dolce romano per eccellenza — brioche soffice ripiena di panna montata</p>
+            <p data-lang="en">The quintessential Roman sweet — soft brioche filled with whipped cream</p>
+          </div>
+          <div class="menu-item-price">€5</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BEVANDE -->
+    <div class="menu-category anim" data-category>
+      <div class="menu-category-header" role="button" tabindex="0">
+        <h3>
+          <span data-lang="it">Bevande & Vini</span>
+          <span data-lang="en">Drinks & Wine</span>
+        </h3>
+        <div class="toggle-icon"></div>
+      </div>
+      <div class="menu-category-items">
+
+        <div class="menu-item">
+          <!-- IMG: Vino della Casa Rosso — sostituire con foto reale -->
+          <div class="menu-placeholder" role="img" aria-label="Vino della Casa Rosso">
+            <img src="img/vino-rosso.jpg?v=2" alt="Vino della Casa Rosso" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="menu-item-info">
+            <h4>
+              <span data-lang="it">Vino della Casa — Rosso</span>
+              <span data-lang="en">House Wine — Red</span>
+            </h4>
+            <p data-lang="it">Castelli Romani DOC (0.5L / 1L)</p>
+            <p data-lang="en">Castelli Romani DOC (0.5L / 1L)</p>
+          </div>
+          <div class="menu-item-price">€3 / €5</div>
+        </div>
+
+        <div class="menu-item">
+          <!-- IMG: Vino della Casa Bianco — sostituire con foto reale -->
+          <div class="menu-placeholder" role="img" aria-label="Vino della Casa Bianco">
+            <img src="img/vino-bianco.jpg?v=2" alt="Vino della Casa Bianco" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="menu-item-info">
+            <h4>
+              <span data-lang="it">Vino della Casa — Bianco</span>
+              <span data-lang="en">House Wine — White</span>
+            </h4>
+            <p data-lang="it">Frascati Superiore DOCG (0.5L / 1L)</p>
+            <p data-lang="en">Frascati Superiore DOCG (0.5L / 1L)</p>
+          </div>
+          <div class="menu-item-price">€3 / €5</div>
+        </div>
+
+        <div class="menu-item">
+          <!-- IMG: Birra Artigianale — sostituire con foto reale -->
+          <div class="menu-placeholder" role="img" aria-label="Birra Artigianale">
+            <img src="img/birra.jpg?v=2" alt="Birra Artigianale" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="menu-item-info">
+            <h4>
+              <span data-lang="it">Birra Artigianale</span>
+              <span data-lang="en">Craft Beer</span>
+            </h4>
+            <p data-lang="it">Birra romana artigianale (33cl)</p>
+            <p data-lang="en">Roman craft beer (33cl)</p>
+          </div>
+          <div class="menu-item-price">€5</div>
+        </div>
+
+        <div class="menu-item">
+          <!-- IMG: Acqua Minerale — sostituire con foto reale -->
+          <div class="menu-placeholder" role="img" aria-label="Acqua Minerale">
+            <img src="img/acqua.jpg?v=2" alt="Acqua Minerale" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="menu-item-info">
+            <h4>
+              <span data-lang="it">Acqua Minerale</span>
+              <span data-lang="en">Mineral Water</span>
+            </h4>
+            <p data-lang="it">Naturale o frizzante (0.75L)</p>
+            <p data-lang="en">Still or sparkling (0.75L)</p>
+          </div>
+          <div class="menu-item-price">€2</div>
+        </div>
+
+        <div class="menu-item">
+          <!-- IMG: Caffè Espresso — sostituire con foto reale -->
+          <div class="menu-placeholder" role="img" aria-label="Caffè Espresso">
+            <img src="img/caffe.jpg?v=2" alt="Caffè Espresso" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="menu-item-info">
+            <h4>Caffè Espresso</h4>
+            <p data-lang="it">Il modo giusto di finire un pasto romano</p>
+            <p data-lang="en">The proper way to end a Roman meal</p>
+          </div>
+          <div class="menu-item-price">€1.50</div>
+        </div>
+
+        <div class="menu-item">
+          <!-- IMG: Amaro / Limoncello / Grappa — sostituire con foto reale -->
+          <div class="menu-placeholder" role="img" aria-label="Digestivi">
+            <img src="img/digestivi.jpg?v=2" alt="Digestivi" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="menu-item-info">
+            <h4>
+              <span data-lang="it">Amaro / Limoncello / Grappa</span>
+              <span data-lang="en">After-dinner Spirits</span>
+            </h4>
+            <p data-lang="it">Selezione di digestivi italiani</p>
+            <p data-lang="en">Selection of Italian digestifs</p>
+          </div>
+          <div class="menu-item-price">€4</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================================================================
+     PARALLAX QUOTE BREAK
+     ================================================================ -->
+<div class="parallax-break">
+  <div class="parallax-break-bg" style="background-image:url('https://images.unsplash.com/photo-1498579150354-977475b7ea0b?w=1800&q=80')"></div>
+  <div class="parallax-break-overlay"></div>
+  <div class="parallax-break-content anim">
+    <blockquote>
+      <span data-lang="it">"Abbiamo guidato un'ora e mezza attraverso Roma per mangiare qui. Ne è valsa ogni minuto."</span>
+      <span data-lang="en">"We took a 1.5-hour bus-metro-metro ride across the city for this food. Worth every minute."</span>
+    </blockquote>
+    <cite>
+      <span data-lang="it">— Un cliente abituale, dall'altra parte di Roma</span>
+      <span data-lang="en">— A regular, from the other side of Rome</span>
+    </cite>
+  </div>
+</div>
+
+<!-- ================================================================
+     TURISTI — COME VIVERE LA CENA
+     ================================================================ -->
+<section class="section turisti" id="turisti">
+  <div class="container">
+    <div class="anim" style="text-align:center;max-width:700px;margin:0 auto 3rem">
+      <div class="section-eyebrow">
+        <span data-lang="it">Prima di Venire</span>
+        <span data-lang="en">Before You Come</span>
+      </div>
+      <h2 class="section-title">
+        <span data-lang="it">Come vivere al meglio<br>la tua <em>cena romana.</em></span>
+        <span data-lang="en">How to make the most<br>of your <em>Roman dinner.</em></span>
+      </h2>
+      <p style="opacity:.75;font-size:1rem;line-height:1.7" data-lang="it">Non è un elenco di regole. È un invito a vivere la cena come la viviamo noi — con calma, con gusto, con curiosità. Se è la tua prima volta nella cucina romana, ecco cosa ti aspetta.</p>
+      <p style="opacity:.75;font-size:1rem;line-height:1.7" data-lang="en">This isn't a list of rules. It's an invitation to experience dinner the way we do — slowly, with pleasure, with curiosity. If this is your first time with Roman cuisine, here's what awaits you.</p>
+    </div>
+
+    <div class="turisti-grid anim-stagger">
+      <div class="turisti-card">
+        <div class="turisti-card-num">01</div>
+        <h4 data-lang="it">Il pasto ha un ritmo</h4>
+        <h4 data-lang="en">The meal has a rhythm</h4>
+        <p data-lang="it">A Roma si mangia a portate: prima l'antipasto, poi il primo (pasta), poi il secondo (carne o pesce) con il contorno a parte. Non arriva tutto insieme — ogni piatto ha il suo momento. Prenditi il tuo tempo. Il cameriere non ti mette fretta — e neanche tu dovresti.</p>
+        <p data-lang="en">In Rome, you eat in courses: first the antipasto, then the primo (pasta), then the secondo (meat or fish) with a side dish. Nothing arrives all at once — each dish has its moment. Take your time. The waiter won't rush you — and neither should you.</p>
+      </div>
+
+      <div class="turisti-card">
+        <div class="turisti-card-num">02</div>
+        <h4 data-lang="it">Il quinto quarto: il cuore di Roma</h4>
+        <h4 data-lang="en">The "fifth quarter": Rome's soul food</h4>
+        <p data-lang="it">Coda alla vaccinara, trippa, pajata — sono i piatti nati nei macelli di Testaccio, dove gli operai ricevevano le parti meno nobili come paga. Da quei tagli poveri è nata la cucina più ricca di Roma. Se non li hai mai provati, questo è il posto giusto per iniziare. Ti guidiamo noi.</p>
+        <p data-lang="en">Oxtail stew, tripe, pajata — these dishes were born in the slaughterhouses of Testaccio, where workers received offal cuts as wages. From those humble ingredients, Rome's richest cuisine was born. If you've never tried them, this is the place to start. We'll guide you.</p>
+      </div>
+
+      <div class="turisti-card">
+        <div class="turisti-card-num">03</div>
+        <h4 data-lang="it">Il menù è in italiano — ed è meglio così</h4>
+        <h4 data-lang="en">The menu is in Italian — and that's a good thing</h4>
+        <p data-lang="it">Il nostro menù è scritto come lo scriveva la nonna. Ma non preoccuparti: il cuoco esce dalla cucina e ti racconta ogni piatto, con le mani, con gli occhi, con il sorriso. È parte dell'esperienza. Questo sito ti prepara — il resto lo facciamo noi di persona.</p>
+        <p data-lang="en">Our menu is written the way grandma used to write it. But don't worry: the chef comes out of the kitchen and tells you about every dish — with his hands, his eyes, his smile. It's part of the experience. This website prepares you — the rest, we do in person.</p>
+      </div>
+
+      <div class="turisti-card">
+        <div class="turisti-card-num">04</div>
+        <h4 data-lang="it">Il coperto e il conto</h4>
+        <h4 data-lang="en">The "coperto" and the bill</h4>
+        <p data-lang="it">In Italia il coperto (1-2€) è normale — copre pane, tovagliolo e il posto a tavola. La mancia non è obbligatoria ma è sempre apprezzata. E i nostri prezzi? Sono quelli di sempre: onesti, come si mangia qui dentro.</p>
+        <p data-lang="en">In Italy, the coperto (€1-2 cover charge) is normal — it covers bread, napkin and your place at the table. Tipping isn't mandatory but always appreciated. And our prices? They're what they've always been: honest, like the food we serve.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     PRENOTAZIONE
+     ================================================================ -->
+<section class="section prenota" id="prenota">
+  <div class="container">
+    <div class="prenota-wrapper">
+      <div class="anim">
+        <div class="section-eyebrow">
+          <span data-lang="it">Prenota</span>
+          <span data-lang="en">Book a Table</span>
+        </div>
+        <h2 class="section-title">
+          <span data-lang="it">Il tuo tavolo<br>ti <em>aspetta.</em></span>
+          <span data-lang="en">Your table<br>is <em>waiting.</em></span>
+        </h2>
+        <p style="opacity:.75;line-height:1.7;margin-bottom:1rem" data-lang="it">Siamo una bottega piccola — i posti sono pochi e il passaparola fa il resto. Prenotare è il modo migliore per non restare a guardare gli altri mangiare.</p>
+        <p style="opacity:.75;line-height:1.7;margin-bottom:1rem" data-lang="en">We're a small bottega — seats are limited and word of mouth does the rest. Booking is the best way to make sure you're not watching others eat.</p>
+
+        <p style="opacity:.65;font-size:.9rem" data-lang="it">Preferisci chiamare? Siamo qui.</p>
+        <p style="opacity:.65;font-size:.9rem" data-lang="en">Prefer to call? We're here.</p>
+
+        <a href="tel:+393209293085" class="phone-cta">
+          <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          +39 320 929 3085
+        </a>
+
+        <p style="opacity:.5;font-size:.8rem;margin-top:1.5rem" data-lang="it">Puoi anche scriverci: <a href="mailto:studio@robertogrilli.net" style="color:var(--gold)">studio@robertogrilli.net</a></p>
+        <p style="opacity:.5;font-size:.8rem;margin-top:1.5rem" data-lang="en">You can also email us: <a href="mailto:studio@robertogrilli.net" style="color:var(--gold)">studio@robertogrilli.net</a></p>
+      </div>
+
+      <div class="anim">
+        <!-- FORMSPREE: sostituire con endpoint reale -->
+        <form id="bookingForm" action="https://formspree.io/f/ENDPOINT" method="POST" novalidate>
+          <input type="text" name="_gotcha" style="display:none">
+
+          <div class="form-group">
+            <label for="fname">
+              <span data-lang="it">Nome</span>
+              <span data-lang="en">Name</span>
+            </label>
+            <input type="text" id="fname" name="name" required placeholder="Mario Rossi" autocomplete="name">
+            <div class="form-error">
+              <span data-lang="it">Inserisci il tuo nome</span>
+              <span data-lang="en">Please enter your name</span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fdate">
+                <span data-lang="it">Data</span>
+                <span data-lang="en">Date</span>
+              </label>
+              <input type="date" id="fdate" name="date" required>
+              <div class="form-error">
+                <span data-lang="it">Scegli una data</span>
+                <span data-lang="en">Please choose a date</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="ftime">
+                <span data-lang="it">Orario</span>
+                <span data-lang="en">Time</span>
+              </label>
+              <select id="ftime" name="time" required>
+                <option value="" disabled selected>—</option>
+                <option value="12:00">12:00</option>
+                <option value="12:30">12:30</option>
+                <option value="13:00">13:00</option>
+                <option value="13:30">13:30</option>
+                <option value="14:00">14:00</option>
+                <option value="19:00">19:00</option>
+                <option value="19:30">19:30</option>
+                <option value="20:00">20:00</option>
+                <option value="20:30">20:30</option>
+                <option value="21:00">21:00</option>
+                <option value="21:30">21:30</option>
+              </select>
+              <div class="form-error">
+                <span data-lang="it">Scegli un orario</span>
+                <span data-lang="en">Please choose a time</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fguests">
+                <span data-lang="it">Persone</span>
+                <span data-lang="en">Guests</span>
+              </label>
+              <select id="fguests" name="guests" required>
+                <option value="" disabled selected>—</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7-10">7-10</option>
+              </select>
+              <div class="form-error">
+                <span data-lang="it">Quanti siete?</span>
+                <span data-lang="en">How many guests?</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="fphone">
+                <span data-lang="it">Telefono</span>
+                <span data-lang="en">Phone</span>
+              </label>
+              <input type="tel" id="fphone" name="phone" required placeholder="+39 ..." autocomplete="tel">
+              <div class="form-error">
+                <span data-lang="it">Inserisci il tuo numero</span>
+                <span data-lang="en">Please enter your phone number</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="fnotes">
+              <span data-lang="it">Note</span>
+              <span data-lang="en">Notes</span>
+            </label>
+            <textarea id="fnotes" name="notes" rows="3" placeholder="Allergie, intolleranze, richieste speciali..."></textarea>
+          </div>
+
+          <button type="submit" class="form-submit" id="formSubmit">
+            <span data-lang="it">Invia Richiesta</span>
+            <span data-lang="en">Send Request</span>
+            <div class="spinner"></div>
+          </button>
+        </form>
+
+        <div class="form-success" id="formSuccess">
+          <h4 data-lang="it">Richiesta ricevuta!</h4>
+          <h4 data-lang="en">Request received!</h4>
+          <p data-lang="it">Ti confermiamo entro domani mattina al numero che ci hai lasciato. A presto!</p>
+          <p data-lang="en">We'll confirm by tomorrow morning at the phone number you provided. See you soon!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     CONTATTI & ORARI
+     ================================================================ -->
+<section class="section contatti" id="contatti">
+  <div class="container">
+    <div class="anim" style="text-align:center;margin-bottom:2rem">
+      <div class="section-eyebrow">
+        <span data-lang="it">Dove Siamo</span>
+        <span data-lang="en">Find Us</span>
+      </div>
+      <h2 class="section-title">
+        <span data-lang="it">Vieni a <em>trovarci.</em></span>
+        <span data-lang="en">Come <em>find us.</em></span>
+      </h2>
+    </div>
+
+    <div class="contatti-grid">
+      <div class="anim">
+        <h3 style="font-family:var(--ff-display);font-size:1.2rem;color:var(--gold);margin-bottom:1rem">
+          <span data-lang="it">Orari di Apertura</span>
+          <span data-lang="en">Opening Hours</span>
+        </h3>
+        <table class="orari-table">
+          <tr>
+            <td data-lang="it">Lunedì — Sabato</td>
+            <td data-lang="it">12:00 — 15:00 &nbsp;|&nbsp; 19:00 — 22:30</td>
+            <td data-lang="en">Monday — Saturday</td>
+            <td data-lang="en">12:00 — 15:00 &nbsp;|&nbsp; 19:00 — 22:30</td>
+          </tr>
+          <tr>
+            <td data-lang="it">Domenica</td>
+            <td data-lang="it">12:00 — 15:00</td>
+            <td data-lang="en">Sunday</td>
+            <td data-lang="en">12:00 — 15:00</td>
+          </tr>
+        </table>
+
+        <h3 style="font-family:var(--ff-display);font-size:1.2rem;color:var(--gold);margin:1.5rem 0 1rem">
+          <span data-lang="it">Indirizzo</span>
+          <span data-lang="en">Address</span>
+        </h3>
+        <p style="opacity:.8;line-height:1.7">
+          Via Secondo Moretti, 42<br>
+          63074 San Benedetto del Tronto (AP)<br><br>
+          <a href="tel:+393209293085" style="color:var(--gold)">+39 320 929 3085</a><br>
+          <a href="mailto:studio@robertogrilli.net" style="color:var(--gold);opacity:.7;font-size:.9rem">studio@robertogrilli.net</a>
+        </p>
+      </div>
+      <div class="anim">
+        <div class="mappa-container">
+          <iframe src="https://maps.google.com/maps?q=Via+Secondo+Moretti+42%2C+63074+San+Benedetto+del+Tronto+AP%2C+Italy&output=embed&hl=it&z=16" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="La Bottega del Mercato — Via Secondo Moretti 42, San Benedetto del Tronto"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     FOOTER
+     ================================================================ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        La Bottega del Mercato
+        <p data-lang="it">Cucina Romana Autentica</p>
+        <p data-lang="en">Authentic Roman Cuisine</p>
+      </div>
+      <div class="footer-links">
+        <a href="#menu" data-lang="it">Menù</a>
+        <a href="#menu" data-lang="en">Menu</a>
+        <a href="#prenota" data-lang="it">Prenota</a>
+        <a href="#prenota" data-lang="en">Book</a>
+        <a href="javascript:void(0)" id="privacyLink" data-lang="it">Privacy</a>
+        <a href="javascript:void(0)" id="privacyLinkEn" data-lang="en">Privacy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>P.IVA 02847190449</span>
+      <span data-lang="it">© 2024 La Bottega del Mercato. Tutti i diritti riservati.</span>
+      <span data-lang="en">© 2024 La Bottega del Mercato. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================================================================
+     STICKY MOBILE BAR
+     ================================================================ -->
+<div class="sticky-bar">
+  <div class="sticky-bar-inner">
+    <a href="tel:+393209293085" class="sticky-btn sticky-btn-call">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+      <span data-lang="it">Chiama</span>
+      <span data-lang="en">Call</span>
+    </a>
+    <a href="#prenota" class="sticky-btn sticky-btn-book">
+      <span data-lang="it">Prenota</span>
+      <span data-lang="en">Book</span>
+    </a>
+  </div>
+</div>
+
+<!-- ================================================================
+     COOKIE BANNER
+     ================================================================ -->
+<div class="cookie-banner" id="cookieBanner">
+  <div class="cookie-inner">
+    <div class="cookie-text">
+      <span data-lang="it">Utilizziamo cookie per migliorare la tua esperienza. <a href="javascript:void(0)" class="privacy-trigger">Scopri di più</a>.</span>
+      <span data-lang="en">We use cookies to enhance your experience. <a href="javascript:void(0)" class="privacy-trigger">Learn more</a>.</span>
+    </div>
+    <div class="cookie-btns">
+      <button class="cookie-btn cookie-btn-reject" id="cookieReject">
+        <span data-lang="it">Solo necessari</span>
+        <span data-lang="en">Essential only</span>
+      </button>
+      <button class="cookie-btn cookie-btn-accept" id="cookieAccept">
+        <span data-lang="it">Accetta tutti</span>
+        <span data-lang="en">Accept all</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
+     PRIVACY MODAL
+     ================================================================ -->
+<div class="privacy-modal" id="privacyModal">
+  <div class="privacy-content" style="position:relative">
+    <button class="privacy-close" id="privacyClose">&times;</button>
+    <div data-lang="it">
+      <h2>Informativa sulla Privacy</h2>
+      <h3>Titolare del trattamento</h3>
+      <p>La Bottega del Mercato — Via Secondo Moretti, San Benedetto del Tronto. P.IVA 02847190449. Email: studio@robertogrilli.net</p>
+      <h3>Dati raccolti</h3>
+      <p>Raccogliamo i dati personali che ci fornisci attraverso il form di prenotazione (nome, telefono, data, orario, numero persone, note). Questi dati sono trattati esclusivamente per gestire la tua prenotazione.</p>
+      <h3>Cookie</h3>
+      <p>Utilizziamo cookie tecnici necessari al funzionamento del sito e, con il tuo consenso, cookie analitici (Google Analytics) per comprendere come il sito viene utilizzato. Puoi revocare il consenso in qualsiasi momento.</p>
+      <h3>Base giuridica</h3>
+      <p>Il trattamento dei dati di prenotazione si basa sulla necessità di eseguire il servizio richiesto (art. 6.1.b GDPR). I cookie analitici si basano sul consenso (art. 6.1.a GDPR).</p>
+      <h3>I tuoi diritti</h3>
+      <p>Hai diritto di accesso, rettifica, cancellazione, limitazione e portabilità dei dati. Puoi esercitare i tuoi diritti scrivendo a studio@robertogrilli.net.</p>
+    </div>
+    <div data-lang="en" class="block">
+      <h2>Privacy Policy</h2>
+      <h3>Data Controller</h3>
+      <p>La Bottega del Mercato — Via Secondo Moretti, San Benedetto del Tronto. VAT 02847190449. Email: studio@robertogrilli.net</p>
+      <h3>Data Collected</h3>
+      <p>We collect personal data you provide through the booking form (name, phone, date, time, number of guests, notes). This data is processed exclusively to manage your reservation.</p>
+      <h3>Cookies</h3>
+      <p>We use essential cookies necessary for the website to function and, with your consent, analytics cookies (Google Analytics) to understand how the site is used. You may revoke consent at any time.</p>
+      <h3>Legal Basis</h3>
+      <p>Booking data processing is based on the necessity to perform the requested service (Art. 6.1.b GDPR). Analytics cookies are based on consent (Art. 6.1.a GDPR).</p>
+      <h3>Your Rights</h3>
+      <p>You have the right to access, rectify, erase, restrict and port your data. You can exercise your rights by writing to studio@robertogrilli.net.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
+     LIGHTBOX
+     ================================================================ -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">&times;</button>
+  <div class="lightbox-img" id="lightboxImg">
+    <span class="placeholder-label-big" id="lightboxPlaceholder"></span>
+  </div>
+  <div class="lightbox-info">
+    <h3 id="lightboxName"></h3>
+    <p id="lightboxDesc"></p>
+    <span class="lightbox-price" id="lightboxPrice"></span>
+  </div>
+</div>
+
+<script>
+/* ================================================================
+   LANGUAGE TOGGLE
+   ================================================================ */
+let currentLang='it';
+function setLang(lang){
+  currentLang=lang;
+  document.body.classList.toggle('lang-en',lang==='en');
+  document.querySelectorAll('[data-set-lang]').forEach(b=>{
+    b.classList.toggle('active',b.dataset.setLang===lang);
+  });
+}
+document.querySelectorAll('[data-set-lang]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    setLang(b.dataset.setLang);
+    const mm=document.getElementById('mobileMenu');
+    if(mm.classList.contains('open'))mm.classList.remove('open');
+  });
+});
+
+/* ================================================================
+   NAVBAR SCROLL
+   ================================================================ */
+const navbar=document.getElementById('navbar');
+let lastScroll=0;
+window.addEventListener('scroll',()=>{
+  navbar.classList.toggle('scrolled',window.scrollY>80);
+  lastScroll=window.scrollY;
+},{passive:true});
+
+/* ================================================================
+   MOBILE MENU
+   ================================================================ */
+const menuBtn=document.getElementById('menuBtn');
+const mobileMenu=document.getElementById('mobileMenu');
+const menuClose=document.getElementById('menuClose');
+menuBtn.addEventListener('click',()=>mobileMenu.classList.add('open'));
+menuClose.addEventListener('click',()=>mobileMenu.classList.remove('open'));
+mobileMenu.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',()=>mobileMenu.classList.remove('open'));
+});
+
+/* ================================================================
+   MENU ACCORDION
+   ================================================================ */
+document.querySelectorAll('.menu-category-header').forEach(h=>{
+  h.addEventListener('click',()=>{
+    const cat=h.parentElement;
+    cat.classList.toggle('open');
+  });
+  h.addEventListener('keydown',e=>{
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();h.click()}
+  });
+});
+
+/* ================================================================
+   INTERSECTION OBSERVER — SCROLL ANIMATIONS
+   ================================================================ */
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+},{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.anim,.anim-stagger').forEach(el=>observer.observe(el));
+
+/* ================================================================
+   FORM VALIDATION & SUBMIT
+   ================================================================ */
+const form=document.getElementById('bookingForm');
+const submitBtn=document.getElementById('formSubmit');
+const successMsg=document.getElementById('formSuccess');
+
+// Set min date to today
+const dateInput=document.getElementById('fdate');
+const today=new Date().toISOString().split('T')[0];
+dateInput.setAttribute('min',today);
+
+// Inline validation
+form.querySelectorAll('[required]').forEach(input=>{
+  input.addEventListener('blur',()=>validateField(input));
+  input.addEventListener('input',()=>{
+    if(input.closest('.form-group').classList.contains('error'))validateField(input);
+  });
+});
+
+function validateField(input){
+  const group=input.closest('.form-group');
+  const valid=input.value.trim()!=='';
+  group.classList.toggle('error',!valid);
+  return valid;
+}
+
+form.addEventListener('submit',async(e)=>{
+  e.preventDefault();
+  let valid=true;
+  form.querySelectorAll('[required]').forEach(input=>{
+    if(!validateField(input))valid=false;
+  });
+  if(!valid)return;
+
+  submitBtn.classList.add('loading');
+  submitBtn.disabled=true;
+
+  try{
+    const data=new FormData(form);
+    await fetch(form.action,{method:'POST',body:data,headers:{'Accept':'application/json'}});
+    form.style.display='none';
+    successMsg.classList.add('show');
+  }catch(err){
+    submitBtn.classList.remove('loading');
+    submitBtn.disabled=false;
+  }
+});
+
+/* ================================================================
+   COOKIE BANNER
+   ================================================================ */
+const cookieBanner=document.getElementById('cookieBanner');
+setTimeout(()=>cookieBanner.classList.add('show'),1200);
+document.getElementById('cookieAccept').addEventListener('click',()=>{
+  cookieBanner.classList.remove('show');
+});
+document.getElementById('cookieReject').addEventListener('click',()=>{
+  cookieBanner.classList.remove('show');
+});
+
+/* ================================================================
+   PRIVACY MODAL
+   ================================================================ */
+const privacyModal=document.getElementById('privacyModal');
+function openPrivacy(){privacyModal.classList.add('open')}
+function closePrivacy(){privacyModal.classList.remove('open')}
+
+document.getElementById('privacyLink').addEventListener('click',openPrivacy);
+document.getElementById('privacyLinkEn').addEventListener('click',openPrivacy);
+document.querySelectorAll('.privacy-trigger').forEach(a=>a.addEventListener('click',openPrivacy));
+document.getElementById('privacyClose').addEventListener('click',closePrivacy);
+privacyModal.addEventListener('click',e=>{if(e.target===privacyModal)closePrivacy()});
+
+/* ================================================================
+   SMOOTH SCROLL
+   ================================================================ */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const target=document.querySelector(a.getAttribute('href'));
+    if(target){
+      const offset=navbar.offsetHeight+10;
+      const top=target.getBoundingClientRect().top+window.scrollY-offset;
+      window.scrollTo({top,behavior:'smooth'});
+    }
+  });
+});
+
+/* ================================================================
+   LIGHTBOX — CLICK TO VIEW DISH
+   ================================================================ */
+const lightbox=document.getElementById('lightbox');
+const lightboxImg=document.getElementById('lightboxImg');
+const lightboxPlaceholder=document.getElementById('lightboxPlaceholder');
+const lightboxName=document.getElementById('lightboxName');
+const lightboxDesc=document.getElementById('lightboxDesc');
+const lightboxPrice=document.getElementById('lightboxPrice');
+
+document.querySelectorAll('.menu-placeholder').forEach(ph=>{
+  // Add zoom icon SVG
+  const icon=document.createElement('span');
+  icon.className='zoom-hint';
+  icon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:100%;height:100%;color:var(--gold)"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/><line x1="8" y1="11" x2="14" y2="11"/><line x1="11" y1="8" x2="11" y2="14"/></svg>';
+  ph.appendChild(icon);
+
+  ph.addEventListener('click',()=>{
+    const item=ph.closest('.menu-item');
+    const name=item.querySelector('h4').textContent;
+    const lang=currentLang;
+    const descEl=item.querySelectorAll('.menu-item-info p[data-lang]');
+    let desc='';
+    descEl.forEach(p=>{if(p.dataset.lang===lang)desc=p.textContent});
+    if(!desc){const allP=item.querySelectorAll('.menu-item-info p');if(allP.length)desc=allP[0].textContent}
+    const price=item.querySelector('.menu-item-price').textContent;
+    const label=ph.getAttribute('aria-label')||name;
+
+    // Check if placeholder has a real img
+    const realImg=ph.querySelector('img');
+    if(realImg){
+      lightboxImg.innerHTML='<img src="'+realImg.src+'" alt="'+label+'">';
+    }else{
+      lightboxImg.innerHTML='<span class="placeholder-label-big">'+label+'</span>';
+    }
+    lightboxName.textContent=name;
+    lightboxDesc.textContent=desc;
+    lightboxPrice.textContent=price;
+    lightbox.classList.add('open');
+    document.body.style.overflow='hidden';
+  });
+});
+
+document.getElementById('lightboxClose').addEventListener('click',closeLightbox);
+lightbox.addEventListener('click',e=>{if(e.target===lightbox)closeLightbox()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lightbox.classList.contains('open'))closeLightbox()});
+function closeLightbox(){
+  lightbox.classList.remove('open');
+  document.body.style.overflow='';
+}
+</script>
+</body>
+</html>
