@@ -1,0 +1,20 @@
+{
+  "name": "app",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "npx serve . -p 5173 --no-clipboard",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://t:eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJvcmNoaWRzIiwic3ViIjoiQHBpZXJyZS9zdG9yYWdlIiwicmVwbyI6IjNiN2E2YWQxLTE2NjMtNDI1MC1iYmI2LWFmMjQ2ZTU0MTAxMiIsInNjb3BlcyI6WyJnaXQ6cmVhZCIsImdpdDp3cml0ZSJdLCJpYXQiOjE3NzQ2MjE2MzEsImV4cCI6MTgwNTcyNTYzMX0.1h59O3cbTrZtY8c3wz-0O2OPV2dejCN8GIqXVtlkMM_mmdqBrLg4cbrGHdElPmWRK1_ITLjT4rWtPWpU2z2w5w@orchids.code.storage/3b7a6ad1-1663-4250-bbb6-af246e541012.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fal-ai/client": "^1.9.5"
+  }
+}
